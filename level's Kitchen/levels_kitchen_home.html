@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Levels Kitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="icon" type="images/png" href="images/favicon.png">
+  <link rel="stylesheet" href="levels_kitchen.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="brand">
+      <img src="images/logo.png" alt="Levels Kitchen logo" onerror="this.style.display='none'" />
+      <div class="title">Levels Kitchen</div>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#order">Order Now</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="https://wa.me/233598576827" target="_blank" class="order-btn" id="order-now">Order Now</a>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+    </div>
+  </nav>
+
+
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <h1>Fresh, tasty meals - made with love</h1>
+      <p>Enjoy chef-curated dishes, fast delivery, and catering for events. Dine in or order online.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <a href="#menu" class="order-btn">Explore Menu</a>
+        <a href="#contact"
+          style="padding:10px 16px;background:transparent;border-radius:8px;color:#fff;border:1px solid rgba(255,255,255,.25);text-decoration:none;font-weight:600">Book
+          a Table</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="container" id="menu">
+    <h2>Our Menu</h2>
+
+
+    <h3 style="margin-top:12px;margin-bottom:12px">Popular Dishes</h3>
+    <div class="cards" id="cards">
+      <article class="card">
+        <img src="images/Jollof.jpg" alt="Jollof Rice">
+        <div class="card-body">
+          <h3>Jollof Rice <span class="price">GHS 30</span></h3>
+          <p style="color:var(--muted);margin-top:8px">Jollof rice cooked with tomatoes & peppers served with chicken.
+          </p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onclick="openModal('Jollof Rice','images/Jollof.JPG','GHS 30','A classic West African favourite.,')"
+              style="padding:8px 12px;border-radius:8px;border:none;cursor:pointer">View</button>
+            <a href="https://wa.me/233598576827?text=I'd%20like%20to%20order%20Jollof%20Rice" target="_blank"
+              class="order-btn">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/images (3).jpg" alt="Fried Chicken">
+        <div class="card-body">
+          <h3>Fried Chicken <span class="price">GHS 28</span></h3>
+          <p style="color:var(--muted);margin-top:8px">Crispy fried chicken with fries and salad.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onclick="openModal('Fried Chicken','images/images (3).jpg','GHS 28','Crispy and delicious.')"
+              style="padding:8px 12px;border-radius:8px;border:none;cursor:pointer">View</button>
+            <a href="https://wa.me/233598576827?text=I'd%20like%20to%20order%20Fried%20Chicken" target="_blank"
+              class="order-btn">Order</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/Fufu.jpg" alt="Salad Bowl">
+        <div class="card-body">
+          <h3>Fufu with Meats <span class="price">GHS 50</span></h3>
+          <p style="color:var(--muted);margin-top:8px">Fresh greens, veggies, and a tangy dressing.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onclick="openModal('Fufu with Meats','images/Fufu.jpg','GHS 50','Hearvy and healthy.')"
+              style="padding:8px 12px;border-radius:8px;border:none;cursor:pointer">View</button>
+            <a href="https://wa.me/233598576827?text=I'd%20like%20to%20order%20Salad%20Bowl" target="_blank"
+              class="order-btn">Order</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="margin-top:30px;margin-bottom:12px">Full Menu</h3>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><strong>Beans</strong><br><small>Served with fried plantain</small></div>
+        <div class="price">GHS 40</div>
+      </div>
+      <div class="menu-item">
+        <div><strong>Banku</strong><br><small>With Okoro stew</small></div>
+        <div class="price">GHS 55</div>
+      </div>
+      <div class="menu-item">
+        <div><strong>Chicken Wrap</strong><br><small>Spiced chicken in flatbread</small></div>
+        <div class="price">GHS 18</div>
+      </div>
+      <div class="menu-item">
+        <div><strong>Kenkey</strong><br><small>Served with tilapia</small></div>
+        <div class="price">GHS 25</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px;margin-bottom:12px">Menu by Time</h3>
+    <div class="tabs">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="breakfast">Breakfast</button>
+        <button class="tab-btn" data-tab="lunch">Lunch</button>
+        <button class="tab-btn" data-tab="dinner">Dinner</button>
+        <button class="tab-btn" data-tab="drinks">Drinks</button>
+      </div>
+      <div class="tab-panel" id="breakfast">
+        <div class="tab-content">
+          <div class="menu-item">
+            <div><strong>Tea</strong><br><small>Bread & butter</small></div>
+            <div class="price">GHS 30</div>
+          </div>
+          <div class="menu-item">
+            <div><strong>Eggs & Toast</strong><br><small>2 eggs any style</small></div>
+            <div class="price">GHS 16</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="lunch" style="display:none">
+        <div class="tab-content">
+          <div class="menu-item">
+            <div><strong>Fufu with Meats</strong><br><small>Comfort meal</small></div>
+            <div class="price">GHS 28</div>
+          </div>
+          <div class="menu-item">
+            <div><strong>Caesar Salad</strong><br><small>With grilled chicken</small></div>
+            <div class="price">GHS 26</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="dinner" style="display:none">
+        <div class="tab-content">
+          <div class="menu-item">
+            <div><strong>Spaghetti</strong><br><small>House bolognese</small></div>
+            <div class="price">GHS 24</div>
+          </div>
+          <div class="menu-item">
+            <div><strong>Grilled Salmon</strong><br><small>Served with veggies</small></div>
+            <div class="price">GHS 48</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="drinks" style="display:none">
+        <div class="tab-content">
+          <div class="menu-item">
+            <div><strong>Fresh Juice</strong><br><small>Seasonal fruits</small></div>
+            <div class="price">GHS 10</div>
+          </div>
+          <div class="menu-item">
+            <div><strong>Soft Drink</strong><br><small>Cans</small></div>
+            <div class="price">GHS 6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" id="modal-close">✕</button>
+      <img src="" id="modal-img" alt="" />
+      <div class="modal-body">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" style="color:var(--muted)"></p>
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <a href="#" id="modal-order" class="order-btn">Order via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="container" id="about">
+    <h2>About Levels Kitchen</h2>
+    <div class="about-grid">
+      <div>
+        <p style="color:var(--muted);">Levels Kitchen started as a passion project to bring quality, affordable meals to
+          our community. We use fresh local ingredients and cook with care. We cater to events and deliver across the
+          city.</p>
+        <ul style="margin-top:12px;color:#333">
+          <li>Fresh ingredients</li>
+          <li>Fast delivery</li>
+          <li>Event catering</li>
+        </ul>
+      </div>
+      <div>
+        <img src="images/About.jpg" alt="Chef" style="width:100%;border-radius:10px;object-fit:cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container" id="contact">
+    <h2>Contact Us</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; align-items:start">
+      <div>
+        <p style="color:var(--muted)">Questions, bookings or feedback? Send us a message and we'll reply within a few
+          hours.</p>
+        <div style="margin-top:12px;display:grid;gap:10px">
+          <div style="background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.04)">
+            <strong>Phone:</strong> <a href="tel:+233598576827">+233 598 576 827</a>
+          </div>
+          <div style="background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.04)">
+            <strong>Email:</strong> <a href="mailto:info@levelskitchen.com">levelskitchen@gmail.com</a>
+          </div>
+          <div style="background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.04)">
+            <strong>Address:</strong> 123 Food Street, Akim Oda,Ghana
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="field"><label>Name</label><input type="text" id="c-name" required></div>
+        <div class="field"><label>Email</label><input type="email" id="c-email" required></div>
+        <div class="field"><label>Message</label><textarea id="c-message" required></textarea></div>
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="order-btn" style="border:none;cursor:pointer">Send Message</button><button
+            type="button" onclick="window.location.href='https://wa.me/233598576827'"
+            style="padding:10px 14px;border-radius:8px;border:none;cursor:pointer">Chat on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ORDER SECTION (added to prevent missing anchor errors and provide a place to order) -->
+  <section class="container" id="order">
+    <h2>Order Now</h2>
+    <div class="order-section">
+      <p style="color:var(--muted);margin-bottom:12px">Ready to eat? Order directly on WhatsApp or call us to place your
+        order.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="order-btn" href="https://wa.me/233598576827" target="_blank">Order on WhatsApp</a>
+        <a style="padding:10px 16px;background:transparent;border-radius:8px;color:#333;border:1px solid #e6e6e6;text-decoration:none;font-weight:600"
+          href="tel:+2330598576827">Call to Order</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="display:flex;gap:18px;justify-content:center;margin-bottom:10px">
+
+      <a href="https://wa.me/233598576827" target="_blank">
+        <i class="fa-brands fa-whatsapp" style="color:#fff;font-size:20px"></i>
+      </a>
+      <a href="https://www.tiktok.com" target="_blank">
+        <i class="fa-brands fa-tiktok" style="color:#fff;font-size:20px"></i>
+      </a>
+      <a href="mailto:cliffordbuschall16@gmail.com">
+        <i class="fa-solid fa-envelope" style="color:#fff;font-size:20px"></i>
+      </a>
+    </div>
+    <div>© 2025 Levels Kitchen</div>
+    <div style="color:#bbb;font-size:14px;margin-top:6px">Delicious meals delivered fast</div>
+  </footer>
+
+  <script src="levels_kitchen.js"></script>
+
+</body>
+
+</html>
